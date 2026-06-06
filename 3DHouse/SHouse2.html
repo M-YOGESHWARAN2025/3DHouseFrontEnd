@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUX ARCH | Architectural Silence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-fixed-variant": "#574500",
+                "primary-container": "#d4af37",
+                "on-primary-fixed": "#241a00",
+                "on-secondary-fixed": "#1a1c1c",
+                "on-primary": "#3c2f00",
+                "error": "#ffb4ab",
+                "secondary-container": "#454747",
+                "surface-variant": "#353534",
+                "surface-container-high": "#2a2a2a",
+                "background": "#131313",
+                "on-tertiary": "#313030",
+                "secondary-fixed-dim": "#c6c6c7",
+                "secondary": "#c6c6c7",
+                "inverse-on-surface": "#313030",
+                "on-error": "#690005",
+                "surface-container": "#201f1f",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "on-primary-container": "#554300",
+                "primary-fixed": "#ffe088",
+                "outline": "#99907c",
+                "surface-bright": "#3a3939",
+                "on-secondary-container": "#b4b5b5",
+                "on-secondary-fixed-variant": "#454747",
+                "inverse-primary": "#735c00",
+                "inverse-surface": "#e5e2e1",
+                "on-surface-variant": "#d0c5af",
+                "on-surface": "#e5e2e1",
+                "primary-fixed-dim": "#e9c349",
+                "on-secondary": "#2f3131",
+                "tertiary-container": "#b4b2b2",
+                "on-background": "#e5e2e1",
+                "tertiary-fixed": "#e5e2e1",
+                "surface-container-highest": "#353534",
+                "surface-container-low": "#1c1b1b",
+                "surface-dim": "#131313",
+                "on-tertiary-fixed-variant": "#474746",
+                "primary": "#f2ca50",
+                "on-tertiary-container": "#454544",
+                "on-tertiary-fixed": "#1c1b1b",
+                "secondary-fixed": "#e2e2e2",
+                "surface": "#131313",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-tint": "#e9c349",
+                "outline-variant": "#4d4635",
+                "tertiary": "#d0cdcd",
+                "error-container": "#93000a",
+                "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "section-gap": "160px",
+                "margin-desktop": "80px",
+                "margin-mobile": "20px",
+                "gutter": "24px",
+                "unit": "8px"
+            },
+            "fontFamily": {
+                "headline-md": ["Bodoni Moda"],
+                "body-md": ["Hanken Grotesk"],
+                "headline-lg": ["Bodoni Moda"],
+                "display-lg": ["Bodoni Moda"],
+                "body-lg": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Bodoni Moda"],
+                "label-caps": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "400"}],
+                "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "300"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0D0D0D;
+            overflow-x: hidden;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            margin: 0;
+        }
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 10;
+            perspective: 2000px;
+            overflow: hidden;
+            background: #000;
+        }
+        .cinematic-panel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            pointer-events: none;
+            will-change: transform, opacity, filter;
+            transition: filter 0.5s ease;
+        }
+        .spotlight {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(13, 13, 13, 0) 70%);
+            pointer-events: none;
+            z-index: 5;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+        .content-layer {
+            position: relative;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .interactive-element {
+            pointer-events: auto;
+        }
+        .scroll-indicator-dot {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .active-dot {
+            transform: scale(1.8);
+            background-color: #f2ca50 !important;
+            box-shadow: 0 0 15px rgba(242, 202, 80, 0.4);
+        }
+        .glass-card {
+            background: rgba(28, 27, 27, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(153, 144, 124, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4d4635;
+        }
+        .scene-container {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+        }
+    </style>
+</head>
+<body class="dark selection:bg-primary selection:text-on-primary">
+<div class="spotlight" id="cursor-spotlight"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full bg-transparent backdrop-blur-md text-primary font-label-caps text-label-caps border-b-[0.5px] border-outline-variant/30 z-50 flex justify-between items-center px-margin-desktop py-unit flat no shadows">
+<div class="font-headline-md text-headline-md text-primary tracking-tighter uppercase">Lux Arch</div>
+<nav class="hidden md:flex gap-margin-mobile">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300" href="#">Gallery</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Philosophy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Studio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Contact</a>
+</nav>
+<div class="interactive-element cursor-pointer hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</div>
+</header>
+<!-- SideNavBar (Scroll Indicator) -->
+<aside class="fixed right-margin-desktop top-1/2 -translate-y-1/2 flex flex-col items-center gap-gutter z-40 bg-transparent text-primary font-label-caps text-label-caps" id="side-nav">
+<div class="mb-4 text-right">
+<div class="text-primary font-bold tracking-widest">PROJECT ALPHA</div>
+<div class="text-outline-variant" id="nav-step">01 // 04</div>
+</div>
+<div class="flex flex-col gap-8 items-center">
+<div class="group flex items-center gap-4 cursor-pointer" onclick="scrollToSection(0)">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] tracking-widest uppercase">Threshold</span>
+<div class="scroll-indicator-dot w-1.5 h-1.5 rounded-full bg-outline-variant active-dot"></div>
+</div>
+<div class="group flex items-center gap-4 cursor-pointer" onclick="scrollToSection(1)">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] tracking-widest uppercase">The Void</span>
+<div class="scroll-indicator-dot w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+<div class="group flex items-center gap-4 cursor-pointer" onclick="scrollToSection(2)">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] tracking-widest uppercase">Observation</span>
+<div class="scroll-indicator-dot w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+<div class="group flex items-center gap-4 cursor-pointer" onclick="scrollToSection(3)">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity text-[10px] tracking-widest uppercase">Twilight</span>
+<div class="scroll-indicator-dot w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+</div>
+</aside>
+<!-- 3D Experience Canvas -->
+<div class="canvas-container" id="visual-engine">
+<div class="scene-container" id="3d-scene">
+<!-- Level 1: Exterior (The facade) -->
+<div class="cinematic-panel z-30" id="panel-exterior" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdYfSYQZKBuwJhr0BYWKdCajB6X_8PZ4fHeh9LMtFbrr_bYgind409lIZGSTsWftgJGLtC80ZMP1xgNKi4AQpWvGFdqZngmOSO2cAVSMPTd4PKFXV3fGAVae4ZGFrmGFynthHW1sk_kUj-8zfKG1Qz4zQ0rOiDm5qvJK4pqlYWvnCihxJReVtFsA9qGA2QSc4da9kGp01zv76VrNgnDGLpNR6SleIKYie6_Dm3Ba0E47j9ry6a2uiQsremgdIVrYgNLU9pk1GvO_U');">
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<!-- Level 2: Transition / Glass (Deconstructing element) -->
+<div class="cinematic-panel z-20" id="panel-interior-1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDB0iUpChPmhLKDn6VP-TpHCugIm0W1mBzjB0J_IQdOK5grv3UrIRJwFutEyP75mvTZjl7SPEgqT26-5pNw-qFB7fpVUSjRf6RBIG4l-u-xkJdtfR0nRl30a1-AUpsAK_82t2YG3i9903PMrxnFOFE6GGV9l-TORdoXmYZ4Q07aPSSwtwqBpHe58hllEDcr7HHp-yrXxABRPcdD02MWTeHBrZnzIoudXzs7H7fNnq_WrBJGYxyRx2CgNbNvWeqbfqhgswwY1LfSCz8'); opacity: 0; transform: translateZ(-800px) scale(0.8);">
+<div class="absolute inset-0 bg-black/30"></div>
+</div>
+<!-- Level 3: Deep Interior (Living Space) -->
+<div class="cinematic-panel z-10" id="panel-interior-2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBKWdJVn1ywqbPLOWwQBTyHuO8azyDJkmvq3jxMx4maXYc-qqW_aIyDNZ21oF1z7N42p44r1GamDAXXh_iogpAIFN9ar5LC0j5VJeWGEvYJ4cV0l8iVsI-0V9-NtW90bev9fHL4RtCRrC4dBWucpH4nrA7ZTL1gWspy9mFz6Y3IAPJH1wTNt4unM5rs3wy0yhqmt2TpmyN7Rv0wmjsTAw-G0d3wo9fwg0KtD7bidRlaYvuJMfDWHKLm1ERNlb5G5_F3FC8kSFPNjx4'); opacity: 0; transform: translateZ(-1600px) scale(0.6);">
+<div class="absolute inset-0 bg-black/40"></div>
+</div>
+</div>
+<!-- Atmospheric Effects -->
+<div class="absolute inset-0 pointer-events-none opacity-40 mix-blend-screen" id="particles"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/60 pointer-events-none"></div>
+</div>
+<!-- Content Layers -->
+<main class="content-layer">
+<!-- Section 0: Entrance -->
+<section class="h-[120vh] flex items-center px-margin-desktop" id="section-0">
+<div class="max-w-3xl interactive-element">
+<h2 class="font-label-caps text-label-caps text-primary mb-6 tracking-[0.4em] opacity-80">01 // THE THRESHOLD</h2>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-8 italic leading-[1.1]">Architectural<br/>Silence</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed mb-12">
+                    A dialogue between raw material and infinite void. Where the landscape ends, the structure begins its silent meditation. Experience the luxury of pure space.
+                </p>
+<div class="flex gap-gutter">
+<button class="bg-primary text-on-primary px-10 py-5 font-label-caps text-label-caps tracking-widest hover:bg-primary-fixed transition-all duration-500 uppercase">Discover More</button>
+<button class="border border-outline-variant text-on-surface px-10 py-5 font-label-caps text-label-caps tracking-widest hover:border-primary transition-all duration-500 uppercase">View Gallery</button>
+</div>
+</div>
+</section>
+<!-- Section 1: The Void -->
+<section class="h-screen flex items-center justify-end px-margin-desktop" id="section-1">
+<div class="max-w-xl interactive-element text-right">
+<h2 class="font-label-caps text-label-caps text-primary mb-6 tracking-[0.4em] opacity-80">02 // THE VOID</h2>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-8">Deconstructing Light</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12 leading-relaxed">
+                    The interior is not a box, but an orchestration of light leaks and cinematic shadows. Every timber beam is a deliberate anchor in the ephemeral air.
+                </p>
+<div class="flex items-center justify-end gap-6">
+<div class="w-24 h-px bg-outline-variant"></div>
+<div class="font-label-caps text-label-caps text-outline tracking-widest">PRECISION ENGINEERING</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Observation -->
+<section class="h-screen flex items-center px-margin-desktop" id="section-2">
+<div class="grid grid-cols-12 w-full gap-gutter items-center">
+<div class="col-span-12 lg:col-span-5 interactive-element">
+<h2 class="font-label-caps text-label-caps text-primary mb-6 tracking-[0.4em] opacity-80">03 // OBSERVATION</h2>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-8">Framing Infinity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 leading-relaxed">
+                        Expansive glass membranes disappear at dusk, blurring the line between the shelter and the wild mountain landscape.
+                    </p>
+<div class="p-10 glass-card">
+<div class="flex items-center gap-6 mb-8">
+<span class="material-symbols-outlined text-primary scale-125" data-icon="square_foot">square_foot</span>
+<span class="font-label-caps text-label-caps tracking-widest">12,400 SQ. FT. OF LIVING ART</span>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary scale-125" data-icon="wb_sunny">wb_sunny</span>
+<span class="font-label-caps text-label-caps tracking-widest">OPTIMIZED SOLAR ALIGNMENT</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Twilight -->
+<section class="h-[150vh] flex flex-col items-center justify-center text-center px-margin-mobile" id="section-3">
+<div class="max-w-5xl interactive-element">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6 tracking-tight">Project Alpha</h1>
+<h2 class="font-headline-md text-headline-md text-primary-fixed-dim italic mb-20">The Zenith of Modern Craft</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
+<div class="p-8 border-l border-outline-variant/30 hover:border-primary transition-colors duration-500">
+<span class="font-label-caps text-primary mb-4 block tracking-widest">LOCATION</span>
+<p class="font-body-md text-lg">Aspen, Colorado</p>
+</div>
+<div class="p-8 border-l border-outline-variant/30 hover:border-primary transition-colors duration-500">
+<span class="font-label-caps text-primary mb-4 block tracking-widest">STATUS</span>
+<p class="font-body-md text-lg">Completed 2024</p>
+</div>
+<div class="p-8 border-l border-outline-variant/30 hover:border-primary transition-colors duration-500">
+<span class="font-label-caps text-primary mb-4 block tracking-widest">TYPOLOGY</span>
+<p class="font-body-md text-lg">Residential Estate</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest text-on-surface font-body-md border-t-[0.5px] border-outline-variant/20 flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 interactive-element pointer-events-auto">
+<div class="font-headline-md text-headline-md text-primary mb-6 md:mb-0 uppercase tracking-tighter">Lux Arch</div>
+<div class="text-on-surface-variant mb-6 md:mb-0 opacity-60">© 2024 Architectural Silence. All rights reserved.</div>
+<div class="flex gap-margin-mobile">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps tracking-widest" href="#">INSTAGRAM</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps tracking-widest" href="#">LINKEDIN</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps tracking-widest" href="#">BEHANCE</a>
+</div>
+</footer>
+</main>
+<script>
+        // Spotlight follow cursor with smooth damping
+        const spotlight = document.getElementById('cursor-spotlight');
+        let mouseX = 0, mouseY = 0;
+        let spotX = 0, spotY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateSpotlight() {
+            spotX += (mouseX - spotX) * 0.1;
+            spotY += (mouseY - spotY) * 0.1;
+            spotlight.style.left = spotX + 'px';
+            spotlight.style.top = spotY + 'px';
+            requestAnimationFrame(animateSpotlight);
+        }
+        animateSpotlight();
+
+        // Parallax and Perspective Tilt Effect
+        document.addEventListener('mousemove', (e) => {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const moveX = (e.clientX - centerX) / centerX;
+            const moveY = (e.clientY - centerY) / centerY;
+
+            gsap.to('#3d-scene', {
+                rotationY: moveX * 5,
+                rotationX: -moveY * 5,
+                duration: 1.2,
+                ease: 'power2.out'
+            });
+        });
+
+        // GSAP Scroll Experience
+        gsap.registerPlugin(ScrollTrigger);
+
+        const exterior = document.getElementById('panel-exterior');
+        const interior1 = document.getElementById('panel-interior-1');
+        const interior2 = document.getElementById('panel-interior-2');
+        const navStep = document.getElementById('nav-step');
+        const dots = document.querySelectorAll('.scroll-indicator-dot');
+
+        // Master Scroll Timeline for 3D Deconstruction
+        const masterTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1.5,
+                onUpdate: (self) => {
+                    const step = Math.min(Math.floor(self.progress * 4), 3);
+                    navStep.innerText = `0${step + 1} // 04`;
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle('active-dot', i === step);
+                    });
+                }
+            }
+        });
+
+        // Scene Transition: Exterior Deconstructs & Zoom Through
+        masterTl
+            // Phase 1: Exterior pushes forward and dissolves
+            .to(exterior, {
+                scale: 4,
+                z: 800,
+                opacity: 0,
+                filter: 'blur(20px)',
+                duration: 2,
+                ease: "power2.inOut"
+            })
+            // Phase 2: First Interior emerges from distance
+            .fromTo(interior1, 
+                { opacity: 0, scale: 0.5, z: -1000, filter: 'blur(10px)' },
+                { opacity: 1, scale: 1.2, z: 200, filter: 'blur(0px)', duration: 2, ease: "power2.inOut" },
+                "-=1.5"
+            )
+            // Phase 3: First Interior pushes past camera
+            .to(interior1, {
+                scale: 3.5,
+                z: 1000,
+                opacity: 0,
+                filter: 'blur(15px)',
+                duration: 2,
+                ease: "power2.in"
+            }, "+=0.5")
+            // Phase 4: Final Living Space focal point
+            .fromTo(interior2,
+                { opacity: 0, scale: 0.5, z: -1500, filter: 'blur(15px)' },
+                { opacity: 1, scale: 1, z: 0, filter: 'blur(0px)', duration: 2.5, ease: "power2.out" },
+                "-=1.8"
+            );
+
+        // Individual Section Content Animations
+        const sections = [0, 1, 2, 3];
+        sections.forEach(i => {
+            gsap.from(`#section-${i} .interactive-element > *`, {
+                scrollTrigger: {
+                    trigger: `#section-${i}`,
+                    start: "top 70%",
+                    end: "bottom 90%",
+                    toggleActions: "play reverse play reverse"
+                },
+                y: 60,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "expo.out"
+            });
+        });
+
+        // Helper: Smooth Scroll to Section
+        function scrollToSection(index) {
+            const targets = ['#section-0', '#section-1', '#section-2', '#section-3'];
+            const target = document.querySelector(targets[index]);
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Advanced Particle System
+        const particleContainer = document.getElementById('particles');
+        const particleCount = 60;
+
+        for (let i = 0; i < particleCount; i++) {
+            const p = document.createElement('div');
+            const size = Math.random() * 3 + 1;
+            p.className = 'absolute bg-primary rounded-full';
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.opacity = (Math.random() * 0.3 + 0.1).toString();
+            particleContainer.appendChild(p);
+            
+            // Floating animation
+            gsap.to(p, {
+                y: '-=' + (Math.random() * 150 + 50),
+                x: '+=' + (Math.random() * 40 - 20),
+                opacity: 0,
+                duration: 8 + Math.random() * 10,
+                repeat: -1,
+                ease: "none",
+                delay: Math.random() * 10
+            });
+        }
+
+        // Initialize view
+        window.onload = () => {
+            window.scrollTo(0, 0);
+            gsap.to('body', { opacity: 1, duration: 2 });
+        };
+    </script>
+</body></html>
